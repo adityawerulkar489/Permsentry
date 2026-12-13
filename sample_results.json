@@ -1,0 +1,65 @@
+{
+  "audit_id": "AUDIT-001",
+  "target": "Ubuntu Test VM",
+  "scan_scope": "Authorized local audit",
+
+  "findings": [
+    {
+      "id": "F001",
+      "title": "World-writable file detected",
+      "rule_id": "PERM-001",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "evidence": [
+        "World-writable permission found in test data"
+      ]
+    },
+    {
+      "id": "F002",
+      "title": "Ownership information unavailable",
+      "rule_id": "OWN-001",
+      "severity": "MEDIUM",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Ownership evidence was not available"
+      ]
+    },
+    {
+      "id": "F003",
+      "title": "Permission check passed",
+      "rule_id": "PERM-002",
+      "severity": "LOW",
+      "status": "PASS",
+      "evidence": [
+        "Permission condition was satisfied"
+      ]
+    }
+  ],
+
+  "access_chains": [
+    {
+      "title": "Example AccessChain",
+      "prerequisites": [
+        "First supported condition",
+        "Second supported condition"
+      ],
+      "evidence_refs": [
+        "F001",
+        "F002"
+      ],
+      "conclusion": "Insufficient evidence to confirm the complete chain"
+    }
+  ],
+
+  "safe_fix_preview": {
+    "proposed_change": "Remove unnecessary write permission",
+    "before": "World-writable permission present",
+    "after": "World-writable permission removed",
+    "caveats": [
+      "This is a demonstration preview",
+      "No system changes are applied"
+    ]
+  },
+
+  "errors": []
+}
